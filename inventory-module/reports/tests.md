@@ -35,6 +35,16 @@ The repository is mocked using Mockito's `@Mock` annotation, while `@InjectMocks
 
 This allows the tests to verify the service's behavior without connecting to an actual database.
 
+## Practical 5: Module Component and Business Logic
+
+**Task chunk:** running and documenting the unit tests for `StockItemService`, the service (business logic) layer of the Group 3 `inventory-module`.
+
+**Shared components reused (not duplicated):**
+- `StockItemService`, `StockItemRepository` and `StockItem` from the module.
+- JUnit 5 and Mockito, which the project's Maven dependencies already provide.
+
+**Module boundaries:** the tests only call the service's public methods. The repository is replaced by a Mockito mock, so the tests do not depend on MySQL, the UI or the security configuration. No source files or dependency versions were changed.
+
 ## Conclusion
 
 All five tests passed with zero failures, errors or skipped tests. The tests verify that the stock service retrieves, saves, updates, deletes and counts stock items as expected.
