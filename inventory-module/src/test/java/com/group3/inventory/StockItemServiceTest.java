@@ -118,6 +118,64 @@ class StockItemServiceTest {
                 .save(testStock);
     }
 
+    /// Reject Negative Stock Quantity
+    @Test
+     void shouldRejectNegativeStockQuantity() {
+
+        testStock.setItems(-5);
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> stockItemService.saveStockItem(testStock)
+        );
+
+        verify(repository, never()).save(any(StockItem.class));
+    }
+
+    /// Reject Blank Product Name
+    @Test
+    void shouldRejectBlankProductName() {
+
+        testStock.setProduct(" ");
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> stockItemService.saveStockItem(testStock)
+        );
+
+        verify(repository, never()).save(any(StockItem.class));
+    }
+
+    //Reject Blank OrderID
+    @Test
+    void shouldRejectBlankOrderId() {
+
+        testStock.setOrderId(" ");
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> stockItemService.saveStockItem(testStock)
+        );
+
+        verify(repository, never()).save(any(StockItem.class));
+    }
+
+    /// Reject Deletion Of Nonexistent Stock Item
+    @Test
+    void shouldRejectDeletionOfNonexistentStockItem() {
+
+        Long stockId = 999L;
+
+        when(repository.existsById(stockId)).thenReturn(false);
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> stockItemService.deleteStockItem(stockId)
+        );
+
+        verify(repository, never()).deleteById(stockId);
+    }
+
     // =========================================
     // TEST 4 — UPDATE EXISTING STOCK
     // =========================================
@@ -170,10 +228,12 @@ class StockItemServiceTest {
 
         Long stockId = 1L;
 
+        when(repository.existsById(stockId)).thenReturn(true);
+
         stockItemService.deleteStockItem(stockId);
 
-        verify(repository, times(1))
-                .deleteById(stockId);
+        verify(repository, times(1)).existsById(stockId);
+        verify(repository, times(1)).deleteById(stockId);
     }
 
     // =========================================
