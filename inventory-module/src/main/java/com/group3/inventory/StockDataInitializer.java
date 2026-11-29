@@ -3,7 +3,7 @@ package com.group3.inventory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
-// @component
+@Component
 
 public class StockDataInitializer implements CommandLineRunner {
 
