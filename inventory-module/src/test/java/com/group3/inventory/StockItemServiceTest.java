@@ -76,7 +76,7 @@ class StockItemServiceTest {
         verify(repository, times(1)).findAll();
     }
 
-    /// Return Empty List
+    /// TEST 2 - Return Empty List
     @Test
     void shouldReturnEmptyListWhenNoStockItemsExist() {
 
@@ -90,7 +90,7 @@ class StockItemServiceTest {
     }
 
     // =========================================
-    // TEST 2 — SAVE NEW STOCK
+    // TEST 3 — SAVE NEW STOCK
     // =========================================
 
     @Test
@@ -119,7 +119,7 @@ class StockItemServiceTest {
     }
 
     // =========================================
-    // TEST 3 — UPDATE EXISTING STOCK
+    // TEST 4 — UPDATE EXISTING STOCK
     // =========================================
 
     @Test
@@ -162,7 +162,7 @@ class StockItemServiceTest {
     }
 
     // =========================================
-    // TEST 4 — DELETE STOCK
+    // TEST 5 — DELETE STOCK
     // =========================================
 
     @Test
@@ -177,7 +177,7 @@ class StockItemServiceTest {
     }
 
     // =========================================
-    // TEST 5 — COUNT STOCK ITEMS
+    // TEST 6 — COUNT STOCK ITEMS
     // =========================================
 
     @Test
