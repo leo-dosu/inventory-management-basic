@@ -76,6 +76,19 @@ class StockItemServiceTest {
         verify(repository, times(1)).findAll();
     }
 
+    /// Return Empty List
+    @Test
+    void shouldReturnEmptyListWhenNoStockItemsExist() {
+
+        when(repository.findAll()).thenReturn(List.of());
+
+        List<StockItem> result = stockItemService.getAllStockItems();
+
+        assertTrue(result.isEmpty());
+
+        verify(repository, times(1)).findAll();
+    }
+
     // =========================================
     // TEST 2 — SAVE NEW STOCK
     // =========================================
