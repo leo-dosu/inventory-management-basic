@@ -76,8 +76,21 @@ class StockItemServiceTest {
         verify(repository, times(1)).findAll();
     }
 
+    /// TEST 2 - Return Empty List
+    @Test
+    void shouldReturnEmptyListWhenNoStockItemsExist() {
+
+        when(repository.findAll()).thenReturn(List.of());
+
+        List<StockItem> result = stockItemService.getAllStockItems();
+
+        assertTrue(result.isEmpty());
+
+        verify(repository, times(1)).findAll();
+    }
+
     // =========================================
-    // TEST 2 — SAVE NEW STOCK
+    // TEST 3 — SAVE NEW STOCK
     // =========================================
 
     @Test
@@ -105,8 +118,66 @@ class StockItemServiceTest {
                 .save(testStock);
     }
 
+    /// Reject Negative Stock Quantity
+    @Test
+     void shouldRejectNegativeStockQuantity() {
+
+        testStock.setItems(-5);
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> stockItemService.saveStockItem(testStock)
+        );
+
+        verify(repository, never()).save(any(StockItem.class));
+    }
+
+    /// Reject Blank Product Name
+    @Test
+    void shouldRejectBlankProductName() {
+
+        testStock.setProduct(" ");
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> stockItemService.saveStockItem(testStock)
+        );
+
+        verify(repository, never()).save(any(StockItem.class));
+    }
+
+    //Reject Blank OrderID
+    @Test
+    void shouldRejectBlankOrderId() {
+
+        testStock.setOrderId(" ");
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> stockItemService.saveStockItem(testStock)
+        );
+
+        verify(repository, never()).save(any(StockItem.class));
+    }
+
+    /// Reject Deletion Of Nonexistent Stock Item
+    @Test
+    void shouldRejectDeletionOfNonexistentStockItem() {
+
+        Long stockId = 999L;
+
+        when(repository.existsById(stockId)).thenReturn(false);
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> stockItemService.deleteStockItem(stockId)
+        );
+
+        verify(repository, never()).deleteById(stockId);
+    }
+
     // =========================================
-    // TEST 3 — UPDATE EXISTING STOCK
+    // TEST 4 — UPDATE EXISTING STOCK
     // =========================================
 
     @Test
@@ -149,7 +220,7 @@ class StockItemServiceTest {
     }
 
     // =========================================
-    // TEST 4 — DELETE STOCK
+    // TEST 5 — DELETE STOCK
     // =========================================
 
     @Test
@@ -157,14 +228,16 @@ class StockItemServiceTest {
 
         Long stockId = 1L;
 
+        when(repository.existsById(stockId)).thenReturn(true);
+
         stockItemService.deleteStockItem(stockId);
 
-        verify(repository, times(1))
-                .deleteById(stockId);
+        verify(repository, times(1)).existsById(stockId);
+        verify(repository, times(1)).deleteById(stockId);
     }
 
     // =========================================
-    // TEST 5 — COUNT STOCK ITEMS
+    // TEST 6 — COUNT STOCK ITEMS
     // =========================================
 
     @Test
