@@ -41,4 +41,8 @@ cat reports/build-versions.md
 - User: inventory_app (password supplied through DB_PASSWORD)
 - Table confirmed: stock_items (9 columns)
 - Application connected: HikariPool-1 start completed
-EOF
+cat >> reports/practical-7-verification.md << 'EOF'
+# Practical 7 - Cross-Layer Integration Test
+- Created record ORD-9101 through the In stock page
+- Confirmed the same record in MySQL (stock_items)
+- Edited the record in the UI; MySQL showed items 30 and status Completed
