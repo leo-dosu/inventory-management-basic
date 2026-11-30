@@ -54,3 +54,10 @@ cat >> reports/practical-8-verification.md << 'EOF'
 - Valid login opened the In stock page
 - New Stock form tested with empty and invalid input (result recorded in report)
 EOF
+
+
+cat >> reports/practical-9-verification.md << 'EOF'
+# Practical 9 - Final Verification and Release
+- Full test suite passed (mvn clean verify): BUILD SUCCESS
+- Application started and the In stock page loaded
+- Contribution submitted via Pull Request
