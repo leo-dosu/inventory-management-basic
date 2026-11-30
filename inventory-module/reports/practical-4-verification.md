@@ -35,3 +35,10 @@ Branch: Group_3_Member_1_FND-25-3210337
 | MySQL        | Not yet installed       | To be set up in Practical 6 |
 EOF
 cat reports/build-versions.md
+
+# Practical 6 - Database Connection Check
+- Database: inventory_management (MySQL, localhost:3306)
+- User: inventory_app (password supplied through DB_PASSWORD)
+- Table confirmed: stock_items (9 columns)
+- Application connected: HikariPool-1 start completed
+EOF
