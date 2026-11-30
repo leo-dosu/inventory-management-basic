@@ -17,3 +17,21 @@ cat > reports/practical-4-verification.md <<'EOF'
 mvn clean verify: BUILD SUCCESS, Tests run: 5, Failures: 0, Errors: 0
 EOF
 cat reports/practical-4-verification.md
+
+
+
+
+# Build and Version Record - Group 3 Inventory Module
+
+Author: Maduneche Samuel Ezechukwu (F/ND/25/3210337), Member 1
+Branch: Group_3_Member_1_FND-25-3210337
+
+| Component    | Version                 | Source                    |
+|--------------|-------------------------|---------------------------|
+| Java (JDK)   | 25.0.5.1 (Temurin LTS)  | java -version, pom.xml    |
+| Apache Maven | 3.10.2                  | mvn -v                    |
+| Spring Boot  | 4.1.2                   | pom.xml (parent), build   |
+| Vaadin       | 25.3.3                  | pom.xml (vaadin.version)  |
+| MySQL        | Not yet installed       | To be set up in Practical 6 |
+EOF
+cat reports/build-versions.md
