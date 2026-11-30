@@ -46,3 +46,11 @@ cat >> reports/practical-7-verification.md << 'EOF'
 - Created record ORD-9101 through the In stock page
 - Confirmed the same record in MySQL (stock_items)
 - Edited the record in the UI; MySQL showed items 30 and status Completed
+
+cat >> reports/practical-8-verification.md << 'EOF'
+# Practical 8 - Validation and Access Security Test
+- Logged-out access redirected to the login page
+- Incorrect login rejected
+- Valid login opened the In stock page
+- New Stock form tested with empty and invalid input (result recorded in report)
+EOF
