@@ -1,0 +1,7 @@
+com/inventory/fulfillment/FulfillmentApplication.class
+com/inventory/fulfillment/domain/CustomerOrder.class
+com/inventory/fulfillment/service/OrderService.class
+com/inventory/fulfillment/repository/OrderRepository.class
+com/inventory/fulfillment/config/SecurityConfiguration.class
+com/inventory/fulfillment/domain/OrderStatus.class
+com/inventory/fulfillment/ui/OrdersView.class
