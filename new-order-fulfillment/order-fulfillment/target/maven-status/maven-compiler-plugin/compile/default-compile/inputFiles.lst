@@ -1,7 +1,0 @@
-/home/sylva/Documents/Eze folder/abiola/inventory-management-basic/new-order-fulfillment/order-fulfillment/src/main/java/com/inventory/fulfillment/FulfillmentApplication.java
-/home/sylva/Documents/Eze folder/abiola/inventory-management-basic/new-order-fulfillment/order-fulfillment/src/main/java/com/inventory/fulfillment/config/SecurityConfiguration.java
-/home/sylva/Documents/Eze folder/abiola/inventory-management-basic/new-order-fulfillment/order-fulfillment/src/main/java/com/inventory/fulfillment/domain/CustomerOrder.java
-/home/sylva/Documents/Eze folder/abiola/inventory-management-basic/new-order-fulfillment/order-fulfillment/src/main/java/com/inventory/fulfillment/domain/OrderStatus.java
-/home/sylva/Documents/Eze folder/abiola/inventory-management-basic/new-order-fulfillment/order-fulfillment/src/main/java/com/inventory/fulfillment/repository/OrderRepository.java
-/home/sylva/Documents/Eze folder/abiola/inventory-management-basic/new-order-fulfillment/order-fulfillment/src/main/java/com/inventory/fulfillment/service/OrderService.java
-/home/sylva/Documents/Eze folder/abiola/inventory-management-basic/new-order-fulfillment/order-fulfillment/src/main/java/com/inventory/fulfillment/ui/OrdersView.java
