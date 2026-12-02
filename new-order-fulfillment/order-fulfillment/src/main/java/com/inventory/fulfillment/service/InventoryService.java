@@ -3,6 +3,7 @@ package com.inventory.fulfillment.service;
 import com.inventory.fulfillment.domain.InventoryItem;
 import com.inventory.fulfillment.repository.InventoryItemRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /** Inventory Check module: answers "is there enough stock for this order?". */
 @Service
@@ -29,5 +30,17 @@ public class InventoryService {
         return repository.findByProductNameIgnoreCase(productName.trim())
                 .map(InventoryItem::getQuantityInStock)
                 .orElse(0);
+    }
+
+    /** Sets the stock level of an existing product (update operation). */
+    @Transactional
+    public InventoryItem updateStock(String productName, int newQuantity) {
+        if (productName == null || productName.isBlank() || newQuantity < 0) {
+            throw new IllegalArgumentException("Provide a product name and a non-negative quantity");
+        }
+        InventoryItem item = repository.findByProductNameIgnoreCase(productName.trim())
+                .orElseThrow(() -> new IllegalArgumentException("Product not found: " + productName));
+        item.setQuantityInStock(newQuantity);
+        return repository.save(item);
     }
 }

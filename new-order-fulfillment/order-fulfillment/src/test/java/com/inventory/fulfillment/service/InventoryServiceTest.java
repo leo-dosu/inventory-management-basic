@@ -30,4 +30,12 @@ class InventoryServiceTest {
         assertThrows(IllegalArgumentException.class, () -> s.checkStock("", 1));
         assertThrows(IllegalArgumentException.class, () -> s.checkStock("Laptop", 0));
     }
+
+    @Test void updateStockChangesQuantity() {
+        InventoryItemRepository repo = mock(InventoryItemRepository.class);
+        InventoryItem item = new InventoryItem("Laptop", 10);
+        when(repo.findByProductNameIgnoreCase("Laptop")).thenReturn(Optional.of(item));
+        when(repo.save(item)).thenReturn(item);
+        assertEquals(7, new InventoryService(repo).updateStock("Laptop", 7).getQuantityInStock());
+    }
 }
