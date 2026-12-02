@@ -38,4 +38,18 @@ class InventoryServiceTest {
         when(repo.save(item)).thenReturn(item);
         assertEquals(7, new InventoryService(repo).updateStock("Laptop", 7).getQuantityInStock());
     }
+
+    @Test void saveStockCreatesNewProduct() {
+        InventoryItemRepository repo = mock(InventoryItemRepository.class);
+        when(repo.findByProductNameIgnoreCase("Printer")).thenReturn(Optional.empty());
+        when(repo.save(any(InventoryItem.class))).thenAnswer(i -> i.getArgument(0));
+        InventoryItem saved = new InventoryService(repo).saveStock("  Printer ", 8);
+        assertEquals("Printer", saved.getProductName());
+        assertEquals(8, saved.getQuantityInStock());
+    }
+
+    @Test void saveStockRejectsNegativeQuantity() {
+        InventoryService s = new InventoryService(mock(InventoryItemRepository.class));
+        assertThrows(IllegalArgumentException.class, () -> s.saveStock("Printer", -1));
+    }
 }

@@ -5,6 +5,8 @@ import com.inventory.fulfillment.repository.InventoryItemRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 /** Inventory Check module: answers "is there enough stock for this order?". */
 @Service
 public class InventoryService {
@@ -41,6 +43,23 @@ public class InventoryService {
         InventoryItem item = repository.findByProductNameIgnoreCase(productName.trim())
                 .orElseThrow(() -> new IllegalArgumentException("Product not found: " + productName));
         item.setQuantityInStock(newQuantity);
+        return repository.save(item);
+    }
+
+    /** All stock records, for the inventory screen. */
+    public List<InventoryItem> all() {
+        return repository.findAll();
+    }
+
+    /** Creates the product if it is new, otherwise updates its stock level. */
+    @Transactional
+    public InventoryItem saveStock(String productName, int quantity) {
+        if (productName == null || productName.isBlank() || quantity < 0) {
+            throw new IllegalArgumentException("Provide a product name and a non-negative quantity");
+        }
+        InventoryItem item = repository.findByProductNameIgnoreCase(productName.trim())
+                .orElseGet(() -> new InventoryItem(productName.trim(), quantity));
+        item.setQuantityInStock(quantity);
         return repository.save(item);
     }
 }
