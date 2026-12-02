@@ -11,25 +11,51 @@ import java.util.List;
 @Service
 public class InventoryService {
 
+    public static final int MAX_NAME_LENGTH = 100;
+    public static final int MAX_QUANTITY = 1_000_000;
+
     private final InventoryItemRepository repository;
 
     public InventoryService(InventoryItemRepository repository) {
         this.repository = repository;
     }
 
+    /** Validates a product name and returns it trimmed. */
+    public static String cleanName(String productName) {
+        if (productName == null || productName.isBlank()) {
+            throw new InvalidStockException("productName", "Product name is required");
+        }
+        String name = productName.trim();
+        if (name.length() > MAX_NAME_LENGTH) {
+            throw new InvalidStockException("productName",
+                    "Product name must be at most " + MAX_NAME_LENGTH + " characters");
+        }
+        return name;
+    }
+
+    /** Validates a quantity against a minimum (1 for checks, 0 for stock levels). */
+    public static void checkQuantity(int quantity, int minimum) {
+        if (quantity < minimum) {
+            throw new InvalidStockException("quantity",
+                    minimum >= 1 ? "Quantity must be at least " + minimum : "Quantity cannot be negative");
+        }
+        if (quantity > MAX_QUANTITY) {
+            throw new InvalidStockException("quantity", "Quantity cannot be more than " + MAX_QUANTITY);
+        }
+    }
+
     /** Returns true only if the product exists and has at least the requested quantity. */
     public boolean checkStock(String productName, int quantity) {
-        if (productName == null || productName.isBlank() || quantity < 1) {
-            throw new IllegalArgumentException("Provide a product name and a positive quantity");
-        }
-        return repository.findByProductNameIgnoreCase(productName.trim())
+        String name = cleanName(productName);
+        checkQuantity(quantity, 1);
+        return repository.findByProductNameIgnoreCase(name)
                 .map(item -> item.getQuantityInStock() >= quantity)
                 .orElse(false);
     }
 
     /** Current stock level, or 0 if the product is not stocked. */
     public int getStock(String productName) {
-        return repository.findByProductNameIgnoreCase(productName.trim())
+        return repository.findByProductNameIgnoreCase(cleanName(productName))
                 .map(InventoryItem::getQuantityInStock)
                 .orElse(0);
     }
@@ -37,11 +63,10 @@ public class InventoryService {
     /** Sets the stock level of an existing product (update operation). */
     @Transactional
     public InventoryItem updateStock(String productName, int newQuantity) {
-        if (productName == null || productName.isBlank() || newQuantity < 0) {
-            throw new IllegalArgumentException("Provide a product name and a non-negative quantity");
-        }
-        InventoryItem item = repository.findByProductNameIgnoreCase(productName.trim())
-                .orElseThrow(() -> new IllegalArgumentException("Product not found: " + productName));
+        String name = cleanName(productName);
+        checkQuantity(newQuantity, 0);
+        InventoryItem item = repository.findByProductNameIgnoreCase(name)
+                .orElseThrow(() -> new IllegalArgumentException("Product not found: " + name));
         item.setQuantityInStock(newQuantity);
         return repository.save(item);
     }
@@ -54,11 +79,10 @@ public class InventoryService {
     /** Creates the product if it is new, otherwise updates its stock level. */
     @Transactional
     public InventoryItem saveStock(String productName, int quantity) {
-        if (productName == null || productName.isBlank() || quantity < 0) {
-            throw new IllegalArgumentException("Provide a product name and a non-negative quantity");
-        }
-        InventoryItem item = repository.findByProductNameIgnoreCase(productName.trim())
-                .orElseGet(() -> new InventoryItem(productName.trim(), quantity));
+        String name = cleanName(productName);
+        checkQuantity(quantity, 0);
+        InventoryItem item = repository.findByProductNameIgnoreCase(name)
+                .orElseGet(() -> new InventoryItem(name, quantity));
         item.setQuantityInStock(quantity);
         return repository.save(item);
     }

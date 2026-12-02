@@ -1,6 +1,7 @@
 package com.inventory.fulfillment.ui;
 
 import com.inventory.fulfillment.domain.InventoryItem;
+import com.inventory.fulfillment.service.InvalidStockException;
 import com.inventory.fulfillment.service.InventoryService;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.grid.Grid;
@@ -50,27 +51,53 @@ public class InventoryView extends VerticalLayout {
     }
 
     private void saveStock() {
+        clearErrors();
         try {
-            InventoryItem item = service.saveStock(product.getValue(), valueOrZero());
+            InventoryItem item = service.saveStock(product.getValue(), requiredQuantity());
             Notification.show("Saved: " + item.getProductName() + " = " + item.getQuantityInStock());
             refresh();
+        } catch (InvalidStockException ex) {
+            showFieldError(ex);
         } catch (Exception ex) {
             Notification.show(ex.getMessage());
         }
     }
 
     private void checkAvailability() {
+        clearErrors();
         try {
-            boolean ok = service.checkStock(product.getValue(), valueOrZero());
+            boolean ok = service.checkStock(product.getValue(), requiredQuantity());
             Notification.show(ok ? "In stock: enough units available"
                     : "Not enough stock (available: " + service.getStock(product.getValue()) + ")");
+        } catch (InvalidStockException ex) {
+            showFieldError(ex);
         } catch (Exception ex) {
             Notification.show(ex.getMessage());
         }
     }
 
-    private int valueOrZero() {
-        return quantity.getValue() == null ? 0 : quantity.getValue();
+    /** Quantity typed by the user; an empty field is an error, not 0. */
+    private int requiredQuantity() {
+        if (quantity.getValue() == null) {
+            throw new InvalidStockException("quantity", "Quantity is required");
+        }
+        return quantity.getValue();
+    }
+
+    private void showFieldError(InvalidStockException ex) {
+        if ("productName".equals(ex.getField())) {
+            product.setErrorMessage(ex.getMessage());
+            product.setInvalid(true);
+        } else {
+            quantity.setErrorMessage(ex.getMessage());
+            quantity.setInvalid(true);
+        }
+        Notification.show(ex.getMessage());
+    }
+
+    private void clearErrors() {
+        product.setInvalid(false);
+        quantity.setInvalid(false);
     }
 
     private void refresh() {
